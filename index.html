@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo AppAlert</title>
+  <script type="module" src="app-alert.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; background: #f5f5f5; }
+    button { margin: 0.5rem; padding: 0.4rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>La demo más xula &lt;app-alert&gt;</h1>
+
+  <app-alert type="success" message="Guardado correctamente" open></app-alert>
+  <app-alert type="info" message="Nueva actualización disponible" open></app-alert>
+  <app-alert type="warning" message="Espacio en disco bajo" open></app-alert>
+  <app-alert type="error" message="Error al guardar los cambios" open></app-alert>
+
+  <button id="toggle">Mostrar alerta dinámica</button>
+
+  <script>
+    const dynamic = document.createElement('app-alert');
+    dynamic.setAttribute('type', 'info');
+    dynamic.setAttribute('message', 'Esto es una alerta generada dinámicamente.');
+    document.body.appendChild(dynamic);
+
+    document.getElementById('toggle').addEventListener('click', () => {
+      if (dynamic.hasAttribute('open')) {
+        dynamic.removeAttribute('open');
+      } else {
+        dynamic.setAttribute('open', '');
+      }
+    });
+
+    dynamic.addEventListener('alert-close', () => {
+      console.log('Evento alert-close recibido');
+    });
+  </script>
+</body>
+</html>
